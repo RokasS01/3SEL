@@ -35,6 +35,7 @@ build/
 ### Allure ###
 allure-results/
 .allure
+ajcore.*.txt
 
 ### Docker (données MariaDB locales) ###
 .docker/

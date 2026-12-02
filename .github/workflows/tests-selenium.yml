@@ -1,0 +1,30 @@
+name: Tests Selenium
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - uses: browser-actions/setup-chrome@v1
+
+      - name: Démarrer la base de test
+        run: |
+          make up
+          make db-test
+
+      - name: Lancer les tests
+        run: mvn -B test
+        env:
+          HEADLESS: true

@@ -3,12 +3,14 @@ package fr.kevin.moment_jeux.correction.tests;
 import fr.kevin.moment_jeux.correction.pages.LoginPage;
 import fr.kevin.moment_jeux.correction.pages.RegisterPage;
 import fr.kevin.moment_jeux.repository.UserRepository;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Feature("Inscription")
 public class RegisterTest extends BaseTest {
 
     private static final String NICKNAME = "gamer123";

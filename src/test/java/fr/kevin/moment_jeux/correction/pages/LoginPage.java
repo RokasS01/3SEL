@@ -1,5 +1,8 @@
 package fr.kevin.moment_jeux.correction.pages;
 
+import io.qameta.allure.Param;
+import io.qameta.allure.Step;
+import io.qameta.allure.model.Parameter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -16,24 +19,31 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @Step("Ouvrir la page de connexion")
     public LoginPage open() {
         goTo(LOGIN_PATH);
         return this;
     }
 
-    public HomePage loginAs(String login, String pwd) {
+    @Step("Se connecter avec \"{login}\"")
+    public HomePage loginAs(String login,
+                            @Param(mode = Parameter.Mode.MASKED) String pwd) {
         fillForm(login, pwd);
         clickAndWaitReload(buttonSubmit);
         return new HomePage(driver);
     }
 
-    public HomePage loginWithEnter(String login, String pwd) {
+    @Step("Se connecter avec \"{login}\" en appuyant sur Entrée")
+    public HomePage loginWithEnter(String login,
+                                   @Param(mode = Parameter.Mode.MASKED) String pwd) {
         fillForm(login, pwd);
         keyEnterAndWaitReload(password);
         return new HomePage(driver);
     }
 
-    public void loginExpectingError(String login, String pwd) {
+    @Step("Tenter de se connecter avec \"{login}\" et de mauvais identifiants")
+    public void loginExpectingError(String login,
+                                    @Param(mode = Parameter.Mode.MASKED) String pwd) {
         fillForm(login, pwd);
         click(buttonSubmit);
         isExpectedUrl("error");

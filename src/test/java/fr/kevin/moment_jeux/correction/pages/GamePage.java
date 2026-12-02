@@ -1,5 +1,6 @@
 package fr.kevin.moment_jeux.correction.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -31,6 +32,7 @@ public class GamePage extends AuthenticatedPage {
         super(driver);
     }
 
+    @Step("Ouvrir la fiche du jeu \"{slug}\"")
     public GamePage open(String slug) {
         goTo(GAME_PATH + "/" + slug);
         return this;
@@ -56,12 +58,14 @@ public class GamePage extends AuthenticatedPage {
         return getTexts(platforms);
     }
 
+    @Step("Ouvrir le formulaire de commentaire")
     public GamePage openReviewForm() {
         click(openReviewFormButton);
         waitVisible(reviewForm);
         return this;
     }
 
+    @Step("Publier un commentaire avec la note {rating}")
     public GamePage addReview(String description, String rating) {
         type(reviewDescription, description);
         type(reviewRating, rating);
@@ -98,6 +102,7 @@ public class GamePage extends AuthenticatedPage {
         return waitVisible(image).getDomAttribute("src");
     }
 
+    @Step("Ouvrir la page d'ajout d'image")
     public UploadImagePage openUploadImage() {
         clickAndWaitReload(uploadImageLink);
         return new UploadImagePage(driver);
