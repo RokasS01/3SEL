@@ -28,3 +28,25 @@ jobs:
         run: mvn -B test
         env:
           HEADLESS: true
+
+      - name: Récupérer l'historique Allure
+        if: always()
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with: { ref: gh-pages, path: gh-pages }
+
+      - name: Générer le rapport
+        if: always()
+        uses: simple-elf/allure-report-action@master
+        with:
+          allure_results: target/allure-results
+          gh_pages: gh-pages
+          allure_history: allure-history
+
+      - name: Déployer sur GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
