@@ -81,7 +81,7 @@ public class LoginTest extends BaseTest {
                 .loginAs("jacklynhyde", "123")
                 .getLoggedUserName();
 
-        assertTrue(loggedUser.contains("jacklynhyde"));
+        assertTrue(loggedUser.contains("jacklynhydetest"));
     }
 
     @Test // 3.3
