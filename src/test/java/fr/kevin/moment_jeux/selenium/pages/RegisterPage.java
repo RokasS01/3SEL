@@ -27,7 +27,7 @@ public class RegisterPage extends BasePage {
     public RegisterPage fillForm(String nickname, String email, String birthDate, String password) {
         type(this.nickname, nickname);
         type(this.email, email);
-        type(this.birthedAt, birthDate);
+        typeDate(this.birthedAt, birthDate);
         type(this.password, password);
         return this;
     }

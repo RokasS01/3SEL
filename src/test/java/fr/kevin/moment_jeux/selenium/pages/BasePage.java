@@ -2,6 +2,7 @@ package fr.kevin.moment_jeux.selenium.pages;
 
 import fr.kevin.moment_jeux.selenium.utils.TestConfig;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -11,11 +12,17 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public abstract class BasePage {
 
-    protected static final String BASE_URL = "http://localhost:" + TestConfig.get("server.port");
+    protected static final String BASE_URL = System.getenv().getOrDefault(
+            "BASE_URL",
+            "http://localhost:" + TestConfig.get("server.port")
+    );
+
     protected static final String HOME_PATH = "/";
     protected static final String LOGIN_PATH = "/login";
     protected static final String REGISTER_PATH = "/inscription";
@@ -105,6 +112,12 @@ public abstract class BasePage {
         WebElement field = waitVisible(locator);
         field.clear();
         field.sendKeys(text);
+    }
+
+    protected void typeDate(By locator, String date) {
+        LocalDate value = LocalDate.parse(date, DateTimeFormatter.ofPattern("ddMMyyyy"));
+        ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].value = arguments[1];", waitVisible(locator), value.toString());
     }
 
     protected boolean isPresent(By locator) {

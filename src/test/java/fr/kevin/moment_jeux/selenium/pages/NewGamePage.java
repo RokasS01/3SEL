@@ -35,7 +35,7 @@ public class NewGamePage extends AuthenticatedPage {
     }
 
     public NewGamePage setReleaseDate(String date) {
-        type(releaseDate, date);
+        typeDate(releaseDate, date);
         return this;
     }
 

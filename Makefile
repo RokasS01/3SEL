@@ -44,3 +44,9 @@ db-test:
 
 ar:
 	JAVA_TOOL_OPTIONS="-Djava.net.preferIPv4Stack=true" ./mvnw allure:serve
+
+grid-up:
+	$(DC) -f grid.yaml -p grid up -d
+
+grid-down:
+	$(DC) -f grid.yaml -p grid down
