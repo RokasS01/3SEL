@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,17 +19,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Feature("Inscription")
 public class RegisterTest extends BaseTest {
 
-    private static final String NICKNAME = "gamer123";
     private static final String PASSWORD = "gamer123";
 
     @Autowired
     private UserRepository userRepository;
 
+    private String nickname;
+
     @AfterEach
     @Override
     public void tearDown() {
         try {
-            userRepository.findByNickname(NICKNAME).ifPresent(userRepository::delete);
+            if (nickname != null) {
+                userRepository.findByNickname(nickname).ifPresent(userRepository::delete);
+            }
         } finally {
             super.tearDown();
         }
@@ -38,11 +42,13 @@ public class RegisterTest extends BaseTest {
     @Story("Un utilisateur s'inscrit")
     @Description("Un utilisateur s'inscrit puis se connecte normalement avec ses identifiants")
     public void testRegisterNewGamer() {
+        nickname = "gamer_" + UUID.randomUUID().toString().substring(0, 8);
+
         LoginPage lp = new RegisterPage(driver)
                 .open()
                 .fillForm(
-                    NICKNAME,
-                    "gamer123@gmail.com",
+                    nickname,
+                    nickname + "@gmail.com",
                     "10102000",
                     PASSWORD
                 )
@@ -50,10 +56,10 @@ public class RegisterTest extends BaseTest {
 
         assertTrue(lp.getFlashMessage().contains("Votre compte a été créé avec succès !"));
 
-        String loggedUser = lp.loginAs(NICKNAME, PASSWORD)
+        String loggedUser = lp.loginAs(nickname, PASSWORD)
                 .getLoggedUserName();
 
-        assertTrue(loggedUser.contains(NICKNAME));
+        assertTrue(loggedUser.contains(nickname));
     }
 
     @Test
