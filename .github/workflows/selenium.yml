@@ -56,6 +56,10 @@ jobs:
           publish_dir: allure-history
   grid:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [ chrome, firefox ]
     steps:
       - uses: actions/checkout@v4
 
@@ -83,3 +87,11 @@ jobs:
         env:
           GRID_URL: http://localhost:4444
           BASE_URL: http://host.docker.internal:8083
+          BROWSER: ${{ matrix.browser }}
+
+      - name: Envoyer les résultats Allure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.browser }}
+          path: target/allure-results
